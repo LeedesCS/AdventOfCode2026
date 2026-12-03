@@ -27,4 +27,6 @@ def part2(grid: list[str]) -> int:
             p4 = (r1 - dc, c1 + dr)
             if p3 in tree_set and p4 in tree_set:
                 count += 1
-    return count
+    return count // 4
+
+print(part2(grid))
