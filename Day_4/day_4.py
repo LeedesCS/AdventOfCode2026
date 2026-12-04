@@ -5,7 +5,7 @@ def min_instructions(barcode: str) -> int:
     for p in range(1, n + 1):
         valid = True
         for r in range(p):
-            known = {ch for ch in barcode[r::p] if ch != "??"}
+            known = {ch for ch in barcode[r::p] if ch != "?"}
             if len(known) > 1:
                 valid = False
                 break
@@ -16,13 +16,14 @@ def min_instructions(barcode: str) -> int:
 def solve(barcode: list[str]) -> int:
     return sum(min_instructions(line) for line in barcodes)
 
+if __name__ == "__main__":
+    input_path = Path(__file__).resolve().parent / "input.txt"
+    barcodes = [
+        line.strip()
+        for line in input_path.read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
+    print(solve(barcodes))
 
-
-# if __name__ == "__main__":
-#     input_path = Path(__file__).resolve().parent / "input.txt"
-#     barcodes = [
-#         line.strip()
-#         for line in input_path.read_text(encoding="utf-8").splitlines()
-#         if line.strip()
-#     ]
-#     print(solve(barcodes))
+print("Line count:", len(barcodes))
+print("First 3 lines:", barcodes[:3])
