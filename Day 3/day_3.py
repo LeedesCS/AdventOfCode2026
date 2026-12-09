@@ -28,3 +28,4 @@ def part1(grid):
     return ans
 
 print(part1(grid))
+    
